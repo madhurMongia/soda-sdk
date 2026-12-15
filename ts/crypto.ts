@@ -608,6 +608,9 @@ export function prepareMessage(
  * @param {number} offset - The offset to write the value to.
  */
 function writeBigUInt128BE(buffer: Buffer, value: bigint, offset = 0) {
+    if (value < BigInt(0) || value.toString(2).length > MAX_PLAINTEXT_BIT_SIZE/2) {
+        throw new RangeError("Plaintext must be an unsigned integer of 128 bits or smaller.");
+    }
     const hexString = value.toString(HEX_BASE).padStart(CT_SIZE, '0');
     const bytes = Buffer.from(hexString, 'hex');
     bytes.copy(buffer, offset);
@@ -620,6 +623,9 @@ function writeBigUInt128BE(buffer: Buffer, value: bigint, offset = 0) {
  * @param {number} offset - The offset to write the value to.
  */
 export function writeBigUInt256BE(buffer: Buffer, value: bigint, offset = 0) {
+    if (value < BigInt(0) || value.toString(2).length > MAX_PLAINTEXT_BIT_SIZE) {
+        throw new RangeError("Plaintext must be an unsigned integer of 256 bits or smaller.");
+    }
     const hexString = value.toString(HEX_BASE).padStart(CT_SIZE*2, '0');
     const bytes = Buffer.from(hexString, 'hex');
     if (buffer.length > bytes.length) {

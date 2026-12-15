@@ -530,12 +530,18 @@ export function prepareMessage(plaintext, signerAddress, aesKey, contractAddress
 }
 
 function writeBigUInt128BE(buffer, value, offset = 0) {
+    if (value < BigInt(0) || value.toString(2).length > MAX_PLAINTEXT_BIT_SIZE/2) {
+        throw new RangeError("Plaintext must be an unsigned integer of 128 bits or smaller.");
+    }
     const hexString = value.toString(HEX_BASE).padStart(CT_SIZE, '0');
     const bytes = Buffer.from(hexString, 'hex');
     bytes.copy(buffer, offset);
 }
 
 export function writeBigUInt256BE(buffer, value, offset = 0) {
+    if (value < BigInt(0) || value.toString(2).length > MAX_PLAINTEXT_BIT_SIZE) {
+        throw new RangeError("Plaintext must be an unsigned integer of 256 bits or smaller.");
+    }
     const hexString = value.toString(HEX_BASE).padStart(CT_SIZE*2, '0');
     const bytes = Buffer.from(hexString, 'hex');
     if (buffer.length > bytes.length) {
