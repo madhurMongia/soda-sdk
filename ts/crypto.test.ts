@@ -516,6 +516,8 @@ describe('Crypto Tests', () => {
         assert.throws(() => prepareIT(BigInt(-100), userKey, userAddress), RangeError);
         assert.throws(() => prepareIT256(BigInt(-100), userKey, userAddress), RangeError);
         assert.throws(() => prepareIT256(-(BigInt(1) << BigInt(200)), userKey, userAddress), RangeError);
+        // A large negative value is reported as negative, not as too big for prepareIT
+        assert.throws(() => prepareIT(-(BigInt(1) << BigInt(200)), userKey, userAddress), /non-negative/);
     });
 
     // Test case for verify signature
